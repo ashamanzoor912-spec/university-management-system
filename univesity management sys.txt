@@ -1,0 +1,376 @@
+
+import java.util.ArrayList;
+import java.util.Scanner;
+
+public class UniversityManagementSystem {
+
+    static Scanner input = new Scanner(System.in);
+
+    static ArrayList<Student> students = new ArrayList<>();
+    static ArrayList<Teacher> teachers = new ArrayList<>();
+
+    static class Student {
+        int id;
+        String name, program, shift;
+        double totalFee, paidFee;
+
+        Student(int id, String name, String program,
+                String shift, double totalFee, double paidFee) {
+            this.id = id;
+            this.name = name;
+            this.program = program;
+            this.shift = shift;
+            this.totalFee = totalFee;
+            this.paidFee = paidFee;
+        }
+
+        double remainingFee() {
+            return totalFee - paidFee;
+        }
+
+        void display() {
+            System.out.println("\nStudent ID: " + id);
+            System.out.println("Name: " + name);
+            System.out.println("Program: " + program);
+            System.out.println("Shift: " + shift);
+            System.out.println("Total Fee: " + totalFee);
+            System.out.println("Paid Fee: " + paidFee);
+            System.out.println("Remaining Fee: " + remainingFee());
+        }
+    }
+
+    static class Teacher {
+        String name, department, shift, designation;
+
+        Teacher(String name, String department,
+                String shift, String designation) {
+            this.name = name;
+            this.department = department;
+            this.shift = shift;
+            this.designation = designation;
+        }
+
+        void display() {
+            System.out.println("\nTeacher: " + name);
+            System.out.println("Department: " + department);
+            System.out.println("Designation: " + designation);
+            System.out.println("Shift: " + shift);
+        }
+    }
+
+    // Sample university data
+    static void loadData() {
+
+        students.add(new Student(101, "Ali Ahmed",
+                "BS Physics", "Morning", 120000, 80000));
+
+        students.add(new Student(102, "Sara Khan",
+                "BS Computer Science", "Evening", 150000, 150000));
+
+        students.add(new Student(103, "Usman Tariq",
+                "MPhil Physics", "Morning", 180000, 60000));
+
+        students.add(new Student(104, "Ayesha Noor",
+                "BS Mathematics", "Evening", 130000, 30000));
+
+        teachers.add(new Teacher("Dr. Ahmed",
+                "Physics", "Morning", "Professor"));
+
+        teachers.add(new Teacher("Dr. Fatima",
+                "Computer Science", "Evening", "Associate Professor"));
+
+        teachers.add(new Teacher("Dr. Hassan",
+                "Mathematics", "Morning", "Assistant Professor"));
+
+        teachers.add(new Teacher("Dr. Usman",
+                "Physics", "Evening", "Lecturer"));
+    }
+
+    // Welcome screen
+    static void welcome() {
+        System.out.println("\n======================================");
+        System.out.println("     UNIVERSITY MANAGEMENT SYSTEM");
+        System.out.println("======================================");
+        System.out.println(" Welcome to Our University Portal");
+        System.out.println(" Education | Excellence | Innovation");
+        System.out.println("======================================");
+    }
+
+    // Admission information
+    static void admissions() {
+        System.out.println("\n========== ADMISSION INFORMATION ==========");
+        System.out.println("1. BS / Bachelor's Programs");
+        System.out.println("   Duration: 4 Years");
+        System.out.println("   Eligibility: Intermediate or Equivalent");
+
+        System.out.println("\n2. MPhil Programs");
+        System.out.println("   Duration: 2 Years");
+        System.out.println("   Eligibility: Relevant 16 Years Education");
+
+        System.out.println("\nAvailable Shifts:");
+        System.out.println("Morning Program");
+        System.out.println("Evening Program");
+    }
+
+    // Register student
+    static void addStudent() {
+        System.out.println("\n========== STUDENT ADMISSION ==========");
+
+        System.out.print("Enter Student ID: ");
+        int id = input.nextInt();
+        input.nextLine();
+
+        for (Student s : students) {
+            if (s.id == id) {
+                System.out.println("Student ID already exists!");
+                return;
+            }
+        }
+
+        System.out.print("Enter Student Name: ");
+        String name = input.nextLine();
+
+        System.out.println("Select Program:");
+        System.out.println("1. BS Physics");
+        System.out.println("2. BS Computer Science");
+        System.out.println("3. BS Mathematics");
+        System.out.println("4. MPhil Physics");
+        System.out.println("5. MPhil Mathematics");
+
+        int choice = input.nextInt();
+        input.nextLine();
+
+        String program;
+        double fee;
+
+        switch (choice) {
+            case 1:
+                program = "BS Physics";
+                fee = 120000;
+                break;
+            case 2:
+                program = "BS Computer Science";
+                fee = 150000;
+                break;
+            case 3:
+                program = "BS Mathematics";
+                fee = 130000;
+                break;
+            case 4:
+                program = "MPhil Physics";
+                fee = 180000;
+                break;
+            case 5:
+                program = "MPhil Mathematics";
+                fee = 180000;
+                break;
+            default:
+                System.out.println("Invalid program!");
+                return;
+        }
+
+        System.out.println("Select Shift:");
+        System.out.println("1. Morning");
+        System.out.println("2. Evening");
+
+        int shiftChoice = input.nextInt();
+        input.nextLine();
+
+        if (shiftChoice != 1 && shiftChoice != 2) {
+            System.out.println("Invalid shift!");
+            return;
+        }
+
+        String shift = shiftChoice == 1 ? "Morning" : "Evening";
+
+        students.add(new Student(id, name, program,
+                shift, fee, 0));
+
+        System.out.println("Student successfully registered!");
+    }
+
+    // Display all students
+    static void showStudents() {
+        System.out.println("\n========== STUDENT RECORDS ==========");
+
+        if (students.isEmpty()) {
+            System.out.println("No student records found.");
+            return;
+        }
+
+        for (Student s : students) {
+            s.display();
+        }
+    }
+
+    // Display teachers
+    static void showTeachers() {
+        System.out.println("\n========== UNIVERSITY FACULTY ==========");
+
+        for (Teacher t : teachers) {
+            t.display();
+        }
+    }
+
+    // Fee structure
+    static void feeStructure() {
+        System.out.println("\n========== FEE STRUCTURE ==========");
+        System.out.println("BS Physics: Rs. 120,000");
+        System.out.println("BS Computer Science: Rs. 150,000");
+        System.out.println("BS Mathematics: Rs. 130,000");
+        System.out.println("MPhil Physics: Rs. 180,000");
+        System.out.println("MPhil Mathematics: Rs. 180,000");
+        System.out.println("\nNote: Sample fee figures only.");
+    }
+
+    // Fee payment
+    static void payFee() {
+        System.out.print("\nEnter Student ID: ");
+        int id = input.nextInt();
+
+        for (Student s : students) {
+            if (s.id == id) {
+                System.out.println("Remaining Fee: Rs. " +
+                        s.remainingFee());
+
+                System.out.print("Enter Payment Amount: ");
+                double amount = input.nextDouble();
+
+                if (amount <= 0 || amount > s.remainingFee()) {
+                    System.out.println("Invalid payment amount!");
+                    return;
+                }
+
+                s.paidFee += amount;
+                System.out.println("Fee payment successful!");
+                System.out.println("Remaining Fee: Rs. " +
+                        s.remainingFee());
+                return;
+            }
+        }
+
+        System.out.println("Student not found!");
+    }
+
+    // Fee defaulters
+    static void feeDefaulters() {
+        System.out.println("\n========== FEE DEFAULTERS ==========");
+
+        boolean found = false;
+
+        for (Student s : students) {
+            if (s.remainingFee() > 0) {
+                s.display();
+                found = true;
+            }
+        }
+
+        if (!found) {
+            System.out.println("No fee defaulters found.");
+        }
+    }
+
+    // Fee schedule
+    static void feeSchedule() {
+        System.out.println("\n========== FEE PAYMENT SCHEDULE ==========");
+        System.out.println("1st Installment: At Admission");
+        System.out.println("2nd Installment: 1st Semester");
+        System.out.println("3rd Installment: 2nd Semester");
+        System.out.println("4th Installment: 3rd Semester");
+        System.out.println("Final Installment: 4th Semester");
+        System.out.println("\nStudents must follow the official");
+        System.out.println("university fee notification.");
+    }
+
+    // Search student
+    static void searchStudent() {
+        System.out.print("\nEnter Student ID: ");
+        int id = input.nextInt();
+
+        for (Student s : students) {
+            if (s.id == id) {
+                System.out.println("Student Found!");
+                s.display();
+                return;
+            }
+        }
+
+        System.out.println("Student record not found!");
+    }
+
+    // Main menu
+    public static void main(String[] args) {
+
+        loadData();
+
+        int choice;
+
+        do {
+            welcome();
+
+            System.out.println("\n========== MAIN MENU ==========");
+            System.out.println("1. Admission Information");
+            System.out.println("2. Register New Student");
+            System.out.println("3. View Student Records");
+            System.out.println("4. View Teachers Information");
+            System.out.println("5. View Fee Structure");
+            System.out.println("6. Pay Student Fee");
+            System.out.println("7. View Fee Defaulters");
+            System.out.println("8. View Fee Schedule");
+            System.out.println("9. Search Student");
+            System.out.println("0. Exit");
+
+            System.out.print("\nEnter Your Choice: ");
+            choice = input.nextInt();
+
+            switch (choice) {
+                case 1:
+                    admissions();
+                    break;
+
+                case 2:
+                    addStudent();
+                    break;
+
+                case 3:
+                    showStudents();
+                    break;
+
+                case 4:
+                    showTeachers();
+                    break;
+
+                case 5:
+                    feeStructure();
+                    break;
+
+                case 6:
+                    payFee();
+                    break;
+
+                case 7:
+                    feeDefaulters();
+                    break;
+
+                case 8:
+                    feeSchedule();
+                    break;
+
+                case 9:
+                    searchStudent();
+                    break;
+
+                case 0:
+                    System.out.println("Thank you for using");
+                    System.out.println("University Management System!");
+                    break;
+
+                default:
+                    System.out.println("Invalid choice! Try again.");
+            }
+
+        } while (choice != 0);
+
+        input.close();
+    }
+}
